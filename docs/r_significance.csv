@@ -1,0 +1,5 @@
+"compared_with","mean_wait_difference_s","mean_improvement_pct","improvement_95ci_low","improvement_95ci_high","neuroflow_better_in","scenarios","paired_t_p","wilcoxon_p"
+"Fixed timer (42 s)",-13.86,77.8,76.9,78.7,15,15,2.18e-20,0.000727
+"Random (coin flip)",-7.81,66.4,64.9,67.8,15,15,5.21e-17,0.000727
+"Max-pressure (rule)",-2.99,43,40.6,45.5,15,15,1.22e-13,0.000727
+"Actuated (hand-tuned rule)",-1.26,22.8,17.1,28.6,15,15,1.42e-05,0.000727

@@ -1,0 +1,22 @@
+NeuroFlow - R analysis of the held-out test
+============================================
+Test file: reference_model/test_results_v2.json
+
+Average waiting time per vehicle (15 unseen scenarios):
+  NeuroFlow + ambulance priority       3.95 s    77.8% less than fixed timer
+  NeuroFlow (DQN)                      3.95 s    77.8% less than fixed timer
+  Actuated (hand-tuned rule)           5.21 s    70.7% less than fixed timer
+  Max-pressure (rule)                  6.94 s    61.0% less than fixed timer
+  Random (coin flip)                  11.75 s    34.0% less than fixed timer
+  Fixed timer (42 s)                  17.80 s     0.0% less than fixed timer
+
+NeuroFlow vs each controller (paired tests over the 15 scenarios):
+  vs Fixed timer (42 s)              77.8% less wait (95% CI  76.9 to  78.7), better in 15/15, t-test p = 2.2e-20, Wilcoxon p = 0.00073
+  vs Random (coin flip)              66.4% less wait (95% CI  64.9 to  67.8), better in 15/15, t-test p = 5.2e-17, Wilcoxon p = 0.00073
+  vs Max-pressure (rule)             43.0% less wait (95% CI  40.6 to  45.5), better in 15/15, t-test p = 1.2e-13, Wilcoxon p = 0.00073
+  vs Actuated (hand-tuned rule)      22.8% less wait (95% CI  17.1 to  28.6), better in 15/15, t-test p = 1.4e-05, Wilcoxon p = 0.00073
+
+Reading the p-values: below 0.05 means the difference is very unlikely to be chance.
+
+Training: 150 episodes; mean wait first 10 episodes 8.94 s, last 10 episodes 4.96 s.
+Linear trend after exploration (episode > 45): -0.0063 s per episode (p = 2e-10).

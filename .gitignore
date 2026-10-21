@@ -1,19 +1,8 @@
-# Python cache
+.venv/
 __pycache__/
 *.pyc
-
-# ML models (large files)
-*.pt
-*.pth
-
-# Logs & outputs
-*.log
 results/
-runs/
-
-# Media files
 *.mp4
-*.avi
-
-# OS files
-desktop.ini
+yolov8*.pt
+.vscode/
+.DS_Store

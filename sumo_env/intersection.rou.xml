@@ -1,41 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <routes>
-
-    <!-- Vehicle Types -->
-    <vType id="car"       accel="2.6" decel="4.5" sigma="0.5" length="5"  minGap="2.5" maxSpeed="13.89" color="1,1,0"/>
-    <vType id="bus"       accel="1.2" decel="4.0" sigma="0.5" length="12" minGap="3"   maxSpeed="11.11" color="0,0,1"/>
-    <vType id="ambulance" accel="3.0" decel="5.0" sigma="0"   length="6"  minGap="2"   maxSpeed="22.22" color="1,0,0" vClass="emergency"/>
-
-    <!-- Routes using actual generated edge names -->
-    <route id="ns" edges="top0A1 A1A0 A0bottom0"/>
-    <route id="sn" edges="bottom0A0 A0A1 A1top0"/>
-    <route id="ew" edges="right0B0 B0A0 A0left0"/>
-    <route id="we" edges="left0A0 A0B0 B0right0"/>
-
-    <!-- Morning Rush (0-1800s) -->
-    <flow id="rush_ns" type="car" route="ns" begin="0"    end="1800" vehsPerHour="400"/>
-    <flow id="rush_sn" type="car" route="sn" begin="0"    end="1800" vehsPerHour="380"/>
-    <flow id="rush_ew" type="car" route="ew" begin="0"    end="1800" vehsPerHour="300"/>
-    <flow id="rush_we" type="car" route="we" begin="0"    end="1800" vehsPerHour="310"/>
-    <flow id="bus_ns"  type="bus" route="ns" begin="0"    end="1800" vehsPerHour="30"/>
-
-    <!-- Midday (1800-3000s) -->
-    <flow id="mid_ns"  type="car" route="ns" begin="1800" end="3000" vehsPerHour="200"/>
-    <flow id="mid_sn"  type="car" route="sn" begin="1800" end="3000" vehsPerHour="190"/>
-    <flow id="mid_ew"  type="car" route="ew" begin="1800" end="3000" vehsPerHour="180"/>
-    <flow id="mid_we"  type="car" route="we" begin="1800" end="3000" vehsPerHour="170"/>
-
-    <!-- Evening (3000-3600s) -->
-    <flow id="eve_ns"  type="car" route="ns" begin="3000" end="3600" vehsPerHour="350"/>
-    <flow id="eve_sn"  type="car" route="sn" begin="3000" end="3600" vehsPerHour="360"/>
-    <flow id="eve_ew"  type="car" route="ew" begin="3000" end="3600" vehsPerHour="280"/>
-    <flow id="eve_we"  type="car" route="we" begin="3000" end="3600" vehsPerHour="290"/>
-
-    <!-- Emergency Vehicles -->
-    <vehicle id="amb_1" type="ambulance" route="ns" depart="500"  departSpeed="max"/>
-    <vehicle id="amb_2" type="ambulance" route="ew" depart="1200" departSpeed="max"/>
-    <vehicle id="amb_3" type="ambulance" route="sn" depart="2100" departSpeed="max"/>
-    <vehicle id="amb_4" type="ambulance" route="we" depart="2800" departSpeed="max"/>
-    <vehicle id="amb_5" type="ambulance" route="ns" depart="3300" departSpeed="max"/>
-
+    <!-- NOTE: entries must be sorted by start time. The original file listed the
+         ambulances after later flows, so SUMO silently ignored amb_1..amb_4. -->
+    <vType id="car" accel="2.6" decel="4.5" sigma="0.5" length="5" minGap="2.5" maxSpeed="13.89" color="1,1,0" />
+    <vType id="bus" accel="1.2" decel="4.0" sigma="0.5" length="12" minGap="3" maxSpeed="11.11" color="0,0,1" />
+    <vType id="ambulance" accel="3.0" decel="5.0" sigma="0" length="6" minGap="2" maxSpeed="22.22" color="1,0,0" vClass="emergency" />
+    <route id="ns" edges="top0A1 A1A0 A0bottom0" />
+    <route id="sn" edges="bottom0A0 A0A1 A1top0" />
+    <route id="ew" edges="right0B0 B0A0 A0left0" />
+    <route id="we" edges="left0A0 A0B0 B0right0" />
+    <flow id="rush_ns" type="car" route="ns" begin="0" end="1800" vehsPerHour="400" />
+    <flow id="rush_sn" type="car" route="sn" begin="0" end="1800" vehsPerHour="380" />
+    <flow id="rush_ew" type="car" route="ew" begin="0" end="1800" vehsPerHour="300" />
+    <flow id="rush_we" type="car" route="we" begin="0" end="1800" vehsPerHour="310" />
+    <flow id="bus_ns" type="bus" route="ns" begin="0" end="1800" vehsPerHour="30" />
+    <vehicle id="amb_1" type="ambulance" route="ns" depart="500" departSpeed="max" />
+    <vehicle id="amb_2" type="ambulance" route="ew" depart="1200" departSpeed="max" />
+    <flow id="mid_ns" type="car" route="ns" begin="1800" end="3000" vehsPerHour="200" />
+    <flow id="mid_sn" type="car" route="sn" begin="1800" end="3000" vehsPerHour="190" />
+    <flow id="mid_ew" type="car" route="ew" begin="1800" end="3000" vehsPerHour="180" />
+    <flow id="mid_we" type="car" route="we" begin="1800" end="3000" vehsPerHour="170" />
+    <vehicle id="amb_3" type="ambulance" route="sn" depart="2100" departSpeed="max" />
+    <vehicle id="amb_4" type="ambulance" route="we" depart="2800" departSpeed="max" />
+    <flow id="eve_ns" type="car" route="ns" begin="3000" end="3600" vehsPerHour="350" />
+    <flow id="eve_sn" type="car" route="sn" begin="3000" end="3600" vehsPerHour="360" />
+    <flow id="eve_ew" type="car" route="ew" begin="3000" end="3600" vehsPerHour="280" />
+    <flow id="eve_we" type="car" route="we" begin="3000" end="3600" vehsPerHour="290" />
+    <vehicle id="amb_5" type="ambulance" route="ns" depart="3300" departSpeed="max" />
 </routes>

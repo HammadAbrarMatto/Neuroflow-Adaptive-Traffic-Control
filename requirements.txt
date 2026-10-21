@@ -1,11 +1,12 @@
-torch>=2.0.0
-torchvision>=0.15.0
-ultralytics>=8.0.0
-opencv-python>=4.8.0
-numpy>=1.24.0
-matplotlib>=3.7.0
-pandas>=2.0.0
-traci>=1.18.0
-sumolib>=1.18.0
-gymnasium>=0.29.0
-tqdm>=4.65.0
+# --- traffic-light controller (NeuroFlow v2) ---
+eclipse-sumo>=1.20      # the SUMO simulator itself (pip-installable, no separate installer needed)
+traci>=1.20
+sumolib>=1.20
+libsumo>=1.20           # optional but ~5-10x faster simulation; code falls back to traci without it
+torch>=2.0
+numpy>=1.24
+matplotlib>=3.7
+
+# --- viewer + vision module ---
+opencv-python>=4.8
+ultralytics>=8.0        # YOLOv8, only needed for run_vision.py
